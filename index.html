@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="24K Network - Mine, invite, earn.">
+  <title>24K Network</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="coin">24K</span><span>24K <b>NETWORK</b></span></div>
+    <button id="logoutBtn" class="ghost hidden">Déconnexion</button>
+  </header>
+  <main>
+    <section id="authView" class="auth-wrap">
+      <div class="hero">
+        <div class="hero-coin">24K</div>
+        <p class="eyebrow">MINE · INVITE · EARN</p>
+        <h1>La communauté<br><span>24K Network</span></h1>
+        <p class="muted">Inscription gratuite · Récompenses communautaires</p>
+      </div>
+      <div class="panel">
+        <div class="tabs">
+          <button id="showLogin" class="tab active">Connexion</button>
+          <button id="showRegister" class="tab">Inscription</button>
+        </div>
+        <form id="loginForm">
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Se connecter</button>
+        </form>
+        <form id="registerForm" class="hidden">
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>Téléphone (indicatif international)<input name="phone" type="tel" placeholder="+226 70 00 00 00"></label>
+          <label>Mot de passe (10 caractères minimum)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
+          <label>Code de parrainage<input name="ref" id="refInput" placeholder="Facultatif"></label>
+          <button class="primary" type="submit">Créer mon compte gratuit</button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="dashboard hidden">
+      <div class="welcome"><div><p class="eyebrow">TON ESPACE PERSONNEL</p><h1>Bienvenue sur 24K</h1><p id="userEmail" class="muted"></p></div><div class="avatar">24K</div></div>
+      <div class="balance-card">
+        <p class="eyebrow">SOLDE INTERNE</p>
+        <div class="balance"><span id="balance">0</span> <small>24K</small></div>
+        <p class="muted small">Ces points sont un solde interne de l'application, pas encore des tokens transférables.</p>
+      </div>
+      <div class="mine-card panel">
+        <div class="mine-icon">✦</div>
+        <h2>Minage quotidien</h2>
+        <p class="muted">Récompense : <b>1 24K</b> toutes les 24 heures</p>
+        <button id="mineBtn" class="primary mine-button">MINER MAINTENANT</button>
+        <p id="mineStatus" class="message" role="status">Prêt à miner ?</p>
+      </div>
+      <div class="stats">
+        <div class="stat panel"><span class="muted">Filleuls</span><strong id="referrals">0</strong></div>
+        <div class="stat panel"><span class="muted">Offre distribuée</span><strong id="issued">0</strong></div>
+      </div>
+      <div class="panel referral">
+        <p class="eyebrow">TON LIEN D'INVITATION</p>
+        <h2>Fais grandir la communauté</h2>
+        <p class="muted small">Tu reçois un bonus de 0,10 24K lorsque l'un de tes filleuls réalise un minage valide.</p>
+        <div class="copy-row"><input id="referralUrl" readonly><button id="copyBtn" class="secondary">Copier</button></div>
+        <p id="copyStatus" class="message"></p>
+      </div>
+      <div class="panel">
+        <div class="section-head"><h2>Historique</h2><button id="refreshBtn" class="ghost">Actualiser</button></div>
+        <div id="history" class="history muted">Aucune opération pour le moment.</div>
+      </div>
+      <p class="disclaimer">24K Network est en phase de test. Les soldes affichés sont des unités internes sans valeur monétaire garantie. Aucun échange, retrait ou transfert blockchain n'est activé.</p>
+    </section>
+  </main>
+  <footer>© 24K Network · Version MVP</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
