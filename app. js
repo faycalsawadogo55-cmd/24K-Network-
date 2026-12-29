@@ -1,0 +1,100 @@
+const $ = (id) => document.getElementById(id);
+let currentUser = null;
+
+function message(el, text, error=false) {
+  el.textContent = text;
+  el.style.color = error ? "#ff9c8e" : "#f4d88e";
+}
+async function api(url, options={}) {
+  const res = await fetch(url, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Une erreur est survenue.");
+  return data;
+}
+function setTab(tab) {
+  const login = tab === "login";
+  $("loginForm").classList.toggle("hidden", !login);
+  $("registerForm").classList.toggle("hidden", login);
+  $("showLogin").classList.toggle("active", login);
+  $("showRegister").classList.toggle("active", !login);
+  message($("authMessage"), "");
+}
+$("showLogin").onclick = () => setTab("login");
+$("showRegister").onclick = () => setTab("register");
+
+const refFromUrl = new URLSearchParams(location.search).get("ref");
+if (refFromUrl) { $("refInput").value = refFromUrl.toUpperCase(); setTab("register"); }
+
+$("loginForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.currentTarget);
+  try {
+    const result = await api("/api/login", { method:"POST", body:JSON.stringify(Object.fromEntries(form)) });
+    currentUser = result.user; await showDashboard();
+  } catch(err) { message($("authMessage"), err.message, true); }
+};
+$("registerForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.currentTarget);
+  try {
+    const result = await api("/api/register", { method:"POST", body:JSON.stringify(Object.fromEntries(form)) });
+    currentUser = result.user; await showDashboard();
+  } catch(err) { message($("authMessage"), err.message, true); }
+};
+$("logoutBtn").onclick = async () => {
+  await api("/api/logout", {method:"POST",body:"{}"});
+  currentUser = null;
+  $("appView").classList.add("hidden"); $("authView").classList.remove("hidden"); $("logoutBtn").classList.add("hidden");
+};
+$("mineBtn").onclick = async () => {
+  $("mineBtn").disabled = true;
+  message($("mineStatus"), "Vérification du minage...");
+  try {
+    const result = await api("/api/mine", {method:"POST",body:"{}"});
+    message($("mineStatus"), `Bravo ! +${result.reward.toFixed(2)} 24K ajoutés.`);
+    await showDashboard();
+  } catch(err) {
+    message($("mineStatus"), err.message, true);
+    $("mineBtn").disabled = false;
+  }
+};
+$("copyBtn").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("referralUrl").value);
+    message($("copyStatus"), "Lien copié !");
+  } catch {
+    $("referralUrl").select();
+    message($("copyStatus"), "Sélectionne et copie le lien.");
+  }
+};
+$("refreshBtn").onclick = showDashboard;
+
+async function showDashboard() {
+  const data = await api("/api/me");
+  currentUser = data.user;
+  $("authView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
+  $("userEmail").textContent = currentUser.email;
+  $("balance").textContent = Number(currentUser.balance).toFixed(2);
+  $("referrals").textContent = data.referrals;
+  $("issued").textContent = Number(data.totalIssued).toLocaleString("fr-FR") + " / " + Number(data.maxSupply).toLocaleString("fr-FR");
+  $("referralUrl").value = data.referralUrl;
+  $("mineBtn").disabled = !data.miningReady;
+  $("mineBtn").textContent = data.miningReady ? "MINER MAINTENANT" : "MINAGE DÉJÀ EFFECTUÉ";
+  if (!data.miningReady) message($("mineStatus"), "Le prochain minage sera disponible 24 heures après le dernier.");
+  const history = await api("/api/history");
+  $("history").innerHTML = "";
+  if (!history.history.length) $("history").textContent = "Aucune opération pour le moment.";
+  history.history.forEach(item => {
+    const row = document.createElement("div"); row.className = "history-item";
+    const left = document.createElement("span"); left.textContent = `${item.note} · ${item.created_at}`;
+    const right = document.createElement("strong"); right.className = "positive"; right.textContent = `+${Number(item.amount).toFixed(2)} 24K`;
+    row.append(left,right); $("history").append(row);
+  });
+}
+(async () => {
+  try { await showDashboard(); } catch { /* visitor is not logged in */ }
+})();
