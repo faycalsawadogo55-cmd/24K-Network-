@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K FIGHT - Combat</title>
+<style>
+body{margin:0;background:#0a0f1a;color:white;font-family:Arial;text-align:center}
+.top{padding:12px;display:flex;justify-content:space-between}
+.arene{background:url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800') center/cover;height:300px;position:relative;overflow:hidden}
+.arene::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.45)}
+.arene *{position:relative;z-index:1}
+.barres{display:flex;gap:10px;padding:10px}
+.vie{flex:1;background:#333;height:22px;border-radius:20px;overflow:hidden}
+.vie div{height:100%;background:linear-gradient(90deg,#ff2d55,#ff9500);transition:width 0.3s}
+.vie2 div{background:linear-gradient(90deg,#00d4ff,#00ff88)}
+.combattants{display:flex;justify-content:space-between;align-items:end;height:200px;padding:0 20px}
+.perso{font-size:90px;transition:all 0.2s}
+.perso.attaque{transform:translateX(40px) scale(1.2) rotate(10deg)}
+.perso.attaque2{transform:translateX(-40px) scale(1.2) rotate(-10deg)}
+.perso.touche{transform:translateX(-20px) scale(0.9);filter:brightness(2)}
+.perso.touche2{transform:translateX(20px) scale(0.9);filter:brightness(2)}
+.boutons{display:flex;gap:8px;padding:12px;flex-wrap:wrap;justify-content:center}
+.boutons button{padding:16px 18px;border:none;border-radius:15px;font-size:18px;font-weight:bold;color:white}
+#log{background:#151d2e;margin:12px;border-radius:12px;padding:10px;min-height:60px}
+</style>
+</head>
+<body>
+<div class="top"><b>24K FIGHT 👊</b><span>🏆 Victoires: <b id="vic">0</b></span></div>
+
+<div class="barres">
+<div><b>TOI - FAYCAL ⚡</b><div class="vie"><div id="vie1" style="width:100%"></div></div><span id="pv1">100 PV</span></div>
+<div><b>ENNEMI 👹</b><div class="vie vie2"><div id="vie2" style="width:100%"></div></div><span id="pv2">100 PV</span></div>
+</div>
+
+<div class="arene">
+<div style="background:#ff2d55;display:inline-block;padding:4px 14px;border-radius:20px;margin-top:10px">🔴 ROUND <span id="round">1</span> - <span id="timer">99</span>s</div>
+<div class="combattants">
+<div><div class="perso" id="moi">🥊</div><br><b>FAYCAL</b></div>
+<div id="effet" style="font-size:40px;height:40px"></div>
+<div><div class="perso" id="ennemi">😈</div><br><b>BRUTUS</b></div>
+</div>
+</div>
+
+<div id="log">👊 Le combat commence ! Attaque vite !</div>
+
+<div class="boutons">
+<button style="background:#ff2d55" onclick="attaquer('poing')">👊 POING<br>-10</button>
+<button style="background:#ff9500" onclick="attaquer('pied')">🦶 PIED<br>-15</button>
+<button style="background:#6a11cb" onclick="attaquer('special')">⚡ SPÉCIAL<br>-25</button>
+<button style="background:#00d4ff" onclick="soigner()">💚 SOIN<br>+20</button>
+</div>
+<button onclick="recommencer()" style="background:white;color:black;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;margin-bottom:20px">🔄 NOUVEAU COMBAT</button>
+
+<script>
+let pv1=100,pv2=100,vic=0,timer=99,round=1;
+function attaquer(type){
+ if(pv1<=0||pv2<=0) return;
+ let deg=type=='poing'?10:type=='pied'?15:25;
+ let effet=type=='poing'?'💥':type=='pied'?'💥💥':'⚡💥🔥';
+ pv2-=deg; if(pv2<0)pv2=0;
+ document.getElementById('vie2').style.width=pv2+'%';
+ document.getElementById('pv2').textContent=pv2+' PV';
+ document.getElementById('moi').classList.add('attaque');
+ document.getElementById('ennemi').classList.add('touche2');
+ document.getElementById('effet').textContent=effet;
+ document.getElementById('log').textContent='👊 Tu as frappé -'+deg+' PV ! '+effet;
+ setTimeout(()=>{document.getElementById('moi').classList.remove('attaque');document.getElementById('ennemi').classList.remove('touche2');},300);
+ if(pv2<=0){vic++;document.getElementById('vic').textContent=vic;document.getElementById('log').textContent='🏆🏆🏆 TU AS GAGNÉ !!! FAYCAL CHAMPION !!!';document.getElementById('ennemi').textContent='💀';return;}
+ // l'ennemi riposte
+ setTimeout(()=>{
+  let degE=Math.floor(Math.random()*15)+5;
+  pv1-=degE; if(pv1<0)pv1=0;
+  document.getElementById('vie1').style.width=pv1+'%';
+  document.getElementById('pv1').textContent=pv1+' PV';
+  document.getElementById('ennemi').classList.add('attaque2');
+  document.getElementById('moi').classList.add('touche');
+  document.getElementById('log').textContent='😈 Brutus te frappe -'+degE+' PV ! Protège-toi !';
+  setTimeout(()=>{document.getElementById('ennemi').classList.remove('attaque2');document.getElementById('moi').classList.remove('touche');},300);
+  if(pv1<=0){document.getElementById('log').textContent='💀 TU AS PERDU... Clique NOUVEAU COMBAT !';document.getElementById('moi').textContent='💀';}
+ },600);
+}
+function soigner(){
+ if(pv1<=0) return;
+ pv1+=20; if(pv1>100)pv1=100;
+ document.getElementById('vie1').style.width=pv1+'%';
+ document.getElementById('pv1').textContent=pv1+' PV';
+ document.getElementById('log').textContent='💚 +20 PV ! Tu te soignes !';
+}
+function recommencer(){pv1=100;pv2=100;round++;document.getElementById('round').textContent=round;document.getElementById('vie1').style.width='100%';document.getElementById('vie2').style.width='100%';document.getElementById('pv1').textContent='100 PV';document.getElementById('pv2').textContent='100 PV';document.getElementById('moi').textContent='🥊';document.getElementById('ennemi').textContent='😈';document.getElementById('log').textContent='👊 ROUND '+round+' ! Attaque !';}
+setInterval(()=>{if(timer>0){timer--;document.getElementById('timer').textContent=timer;}},1000);
+</script>
+</body>
+</html>
