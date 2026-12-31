@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K BET</title>
+<style>
+body{background:#0f1e33;color:white;font-family:Arial;margin:0}
+.top{background:#1a3156;padding:12px;display:flex;justify-content:space-between}
+.logo{font-size:22px;font-weight:bold}.logo b{color:#2ecc71}
+.box{background:white;color:black;margin:12px;padding:15px;border-radius:12px;text-align:center}
+input{padding:12px;width:90%;border-radius:8px;border:1px solid #ccc;font-size:16px;margin:6px}
+button{padding:12px 18px;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin:5px}
+.vert{background:#2ecc71;color:white}.jaune{background:#FFD700}
+.menu{display:flex;background:#14325e;padding:8px;gap:6px}
+.menu button{background:#1e4175;color:white;padding:9px 14px;border-radius:20px}
+.menu button.act{background:#2ecc71}
+.page{display:none;padding:10px;padding-bottom:90px}.page.act{display:block}
+.match{background:white;color:black;margin:8px 0;border-radius:8px;overflow:hidden}
+.eq{padding:10px;font-weight:bold}.cotes{display:flex}.cotes button{flex:1;padding:11px;background:#e8eef5;border:1px solid #ddd;font-weight:bold}
+.coupon{position:fixed;bottom:0;left:0;right:0;background:#FFD700;color:black;padding:10px;text-align:center}
+.coupon button{background:#1a3156;color:white;width:100%;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">24K <b>BET</b></div><div id="topUser">👤 Invité</div></div>
+<div id="loginPage"><div class="box"><h2>👤 CRÉE TON COMPTE</h2><p>100% fictif - juste pour jouer</p><input id="pseudo" placeholder="Ton pseudo ex: Faycal24K"><br><input id="pass" type="password" placeholder="Mot de passe"><br><button class="vert" onclick="creer()">✅ CRÉER MON COMPTE</button><br><button class="jaune" onclick="connexion()">🔑 SE CONNECTER</button><p>Tu reçois <b>1000 🪙 gratuits</b> !</p></div></div>
+<div id="app" style="display:none">
+<div class="menu"><button class="act" onclick="show('sports',this)">⚽ SPORTS</button><button onclick="show('compte',this)">👤 COMPTE</button></div>
+<div style="background:#FFD700;color:black;text-align:center;padding:8px;font-weight:bold">Solde: <span id="solde">1000</span> 🪙 | <span id="pseudoShow"></span></div>
+<div id="sports" class="page act"><h3>⚽ Matchs du Jour</h3><div id="liste"></div></div>
+<div id="compte" class="page"><div class="box"><h3>👤 MON COMPTE</h3><p>Pseudo: 
