@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K BET - Paris Fictifs</title>
+<style>
+body{background:#0d1117;color:white;font-family:Arial;margin:0}
+.top{background:#FFD700;color:black;padding:12px;text-align:center;font-weight:bold;font-size:20px}
+.solde{background:#1a1a1a;padding:10px;text-align:center;color:#FFD700;font-size:18px}
+.match{background:#1c2530;margin:10px;padding:12px;border-radius:10px}
+.equipes{font-weight:bold}
+.cotes{display:flex;gap:5px;margin-top:8px}
+.cotes button{flex:1;padding:10px;background:#2a3542;color:white;border:none;border-radius:8px;font-size:15px}
+.cotes button.sel{background:#FFD700;color:black}
+.coupon{background:#FFD700;color:black;margin:10px;padding:12px;border-radius:10px;text-align:center}
+.coupon input{padding:10px;width:100px;border-radius:8px;border:none;font-size:16px}
+.coupon button{background:black;color:#FFD700;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;margin-top:8px;width:100%}
+#hist{padding:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top">⚽ 24K BET ⚽</div>
+<div class="solde" id="solde">Solde: 1000 🪙 | Gain possible: 0 🪙</div>
+<div id="liste"></div>
+<div class="coupon">
+<b>🧾 MON COUPON</b><br>
+<span id="coupon">Aucun pari sélectionné</span><br><br>
+Mise: <input type="number" id="mise" value="100"><br>
+<button onclick="valider()">✅ PLACER LE PARI</button>
+<div id="res" style="margin-top:8px"></div>
+</div>
+<div id="hist"><b>📜 Historique:</b><br>Aucun pari</div>
+<script>
+let solde=1000,select=null;
+let matchs=[
+ {m:"Real Madrid vs Barcelone",c:[2.1,3.0,2.8]},
+ {m:"PSG vs Marseille",c:[1.8,3.5,4.0]},
+ {m:"Man City vs Arsenal",c:[2.2,3.2,3.0]},
+ {m:"Burkina Faso vs Côte d'Ivoire",c:[2.5,3.0,2.6]},
+ {m:"Al Nassr vs Al Hilal",c:[2.9,3.4,2.2]},
+ {m:"24K FC vs Ouaga FC",c:[1.9,3.3,3.8]},
+];
+function afficher(){
+ document.getElementById('liste').innerHTML=matchs.map((mt,i)=>`
+ <div class="match"><div class="equipes">${mt.m}</div>
+ <div class="cotes">
+ <button onclick="sel(${i},0,${mt.c[0]})">1 - ${mt.c[0]}</button>
+ <button onclick="sel(${i},1,${mt.c[1]})">N - ${mt.c[1]}</button>
+ <button onclick="sel(${i},2,${mt.c[2]})">2 - ${mt.c[2]}</button>
+ </div></div>`).join('');
+}
+function sel(i,choix,cote){
+ select={match:matchs[i].m,choix:['1','Nul','2'][choix],cote:cote};
+ document.getElementById('coupon').textContent=select.match+' → '+select.choix+' @ '+cote;
+ document.querySelectorAll('.cotes button').forEach(b=>b.classList.remove('sel'));
+}
+function valider(){
+ if(!select){alert('Choisis une cote d\'abord !');return}
+ let mise=parseInt(document.getElementById('mise').value);
+ if(mise>solde||mise<=0){alert('Mise impossible !');return}
+ solde-=mise;
+ let r=Math.random();
+ let gagnant=['1','Nul','2'][r<0.4?0:r<0.65?1:2];
+ let txt='';
+ if(gagnant==select.choix){let gain=Math.floor(mise*select.cote);solde+=gain;txt='🎉 GAGNÉ ! +'+gain+' 🪙';document.getElementById('hist').innerHTML+='<br>✅ +'+gain+' - '+select.match;}
+ else{txt='😢 PERDU -'+mise+' 🪙';document.getElementById('hist').innerHTML+='<br>❌ -'+mise+' - '+select.match;}
+ if(solde<=0){solde=1000;txt+=' 🎁 +1000 offert !';}
+ document.getElementById('res').textContent=txt;
+ document.getElementById('solde').textContent='Solde: '+solde+' 🪙';
+ select=null;document.getElementById('coupon').textContent='Aucun pari sélectionné';
+}
+afficher();
+</script>
+</body>
+</html>
