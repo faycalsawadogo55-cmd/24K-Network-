@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K BET</title>
+<style>
+body{background:#0f1e33;color:white;font-family:Arial;margin:0;text-align:center}
+.top{background:#1a3156;padding:12px;font-size:22px;font-weight:bold}
+.top b{color:#2ecc71}
+.box{background:white;color:black;margin:12px;padding:15px;border-radius:12px}
+input{padding:12px;width:85%;border-radius:8px;border:1px solid #ccc;font-size:17px;margin:8px}
+button{padding:13px 20px;border:none;border-radius:8px;font-weight:bold;font-size:17px;margin:5px}
+.vert{background:#2ecc71;color:white;width:90%}
+.jaune{background:#FFD700;width:90%}
+.match{background:white;color:black;margin:10px;border-radius:8px;overflow:hidden;text-align:left}
+.eq{padding:10px;font-weight:bold}.cotes{display:flex}.cotes button{flex:1;padding:12px;background:#e8eef5;border:1px solid #ddd;font-weight:bold;font-size:16px}
+.coupon{position:fixed;bottom:0;left:0;right:0;background:#FFD700;color:black;padding:10px}
+.coupon button{background:#1a3156;color:white;width:100%;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="top">24K <b>BET</b></div>
+<div id="login">
+<div class="box">
+<h2>👤 CRÉE TON COMPTE</h2>
+<p>100% fictif - juste pour jouer</p>
+<input id="pseudo" placeholder="Ton pseudo"><br>
+<button class="vert" onclick="creer()">✅ CRÉER MON COMPTE</button>
+<p>Tu reçois <b>1000 🪙 gratuits</b> !</p>
+</div>
+</div>
+<div id="app" style="display:none">
+<div style="background:#FFD700;color:black;padding:8px;font-weight:bold">👤 <span id="nom"></span> | Solde: <span id="solde">1000</span> 🪙</div>
+<h3 style="padding:10px">⚽ Matchs du Jour</h3>
+<div id="liste" style="padding:0 10px 120px"></div>
+<div class="coupon"><b>🧾 <span id="couponTxt">Choisis une cote</span></b><br>
+Mise: <input id="mise" type="number" value="100" style="padding:8px;width:90px"> Gain: <b id="gain">0</b><br>
+<button onclick="valider()">PLACER LE PARI</button><div id="res"></div>
+<button onclick="bonus()" style="background:#9C27B0">🎁 BONUS +200 🪙</button>
+</div>
+</div>
+<script>
+let solde=1000,sel=null;
+let matchs=[{m:"Real Madrid - Barcelone",c:[2.1,3.0,2.8]},{m:"PSG - Marseille",c:[1.8,3.5,4.0]},{m:"Man City - Arsenal",c:[2.2,3.2,3.0]},{m:"Burkina Faso - Côte d'Ivoire",c:[2.5,3.0,2.6]},{m:"Al Nassr - Al Hilal",c:[2.9,3.4,2.2]},{m:"24K FC - Ouaga FC",c:[1.9,3.3,3.8]}];
+function creer(){
+ let p=document.getElementById('pseudo').value;
+ if(p==""){alert('Écris ton pseudo d\'abord !');return}
+ document.getElementById('login').style.display='none';
+ document.getElementById('app').style.display='block';
+ document.getElementById('nom').textContent=p;
+ document.getElementById('liste').innerHTML=matchs.map((mt,i)=>`<div class="match"><div class="eq">${mt.m}</div><div class="cotes"><button onclick="choisir(${i},0,${mt.c[0]})">1<br>${mt.c[0]}</button><button onclick="choisir(${i},1,${mt.c[1]})">X<br>${mt.c[1]}</button><button onclick="choisir(${i},2,${mt.c[2]})">2<br>${mt.c[2]}</button></div></div>`).join('');
+ alert('Bienvenue '+p+' ! Tu as 1000 🪙');
+}
+function choisir(i,ch,cote){sel={match:matchs[i].m,choix:['1','X','2'][ch],cote:cote};document.getElementById('couponTxt').textContent=sel.match+' → '+sel.choix+' @ '+cote;let mise=parseInt(document.getElementById('mise').value)||0;document.getElementById('gain').textContent=Math.floor(mise*cote)}
+function bonus(){solde+=200;document.getElementById('solde').textContent=solde;alert('🎁 +200 🪙')}
+function valider(){
+ if(!sel){alert('Choisis une cote !');return}
+ let mise=parseInt(document.getElementById('mise').value);
+ if(mise>solde||mise<=0){alert('Mise impossible !');return}
+ solde-=mise;let r=Math.random();let gagnant=['1','X','2'][r<0.4?0:r<0.65?1:2];
+ if(gagnant==sel.choix){let gain=Math.floor(mise*sel.cote);solde+=gain;document.getElementById('res').textContent='🎉 GAGNÉ +'+gain}
+ else{document.getElementById('res').textContent='😢 PERDU -'+mise}
+ if(solde<=0){solde=1000;document.getElementById('res').textContent+=' 🎁 +1000 offert'}
+ document.getElementById('solde').textContent=solde;
+}
+</script>
+</body>
+</html>
