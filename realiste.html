@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24K BET REALISTE</title>
+<style>
+body{margin:0;font-family:Arial;background:#0b0f1a;color:white}
+.stade{background:url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800') center/cover;height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.stade::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.55)}
+.stade *{position:relative;z-index:1}
+.score{font-size:48px;font-weight:900}
+.equipes{font-size:18px;font-weight:bold}
+.live{background:#ff2d55;padding:4px 12px;border-radius:20px;font-size:13px}
+.comment{background:#151d2e;margin:12px;border-radius:15px;padding:12px}
+.comment p{margin:6px 0;font-size:15px}
+.card{background:#151d2e;margin:12px;border-radius:15px;padding:14px}
+.cotes{display:flex;gap:8px}.cotes button{flex:1;background:#1e2a41;color:white;border:none;padding:13px;border-radius:12px;font-weight:bold}
+.cotes button.sel{background:#00ff88;color:black}
+button.main{background:linear-gradient(90deg,#00ff88,#00d4ff);border:none;padding:13px;width:100%;border-radius:12px;font-weight:900;margin-top:8px}
+input{background:#1e2a41;color:white;border:none;padding:10px;width:90px;border-radius:10px}
+</style>
+</head>
+<body>
+<div style="padding:12px;display:flex;justify-content:space-between"><b>24K BET ⚡ RÉALISTE</b><span>🪙 <b id="solde">1000</b></span></div>
+
+<div class="stade">
+<div class="live">🔴 LIVE • <span id="minute">67'</span></div>
+<div class="equipes">Real Madrid ⚪ vs Barcelone 🔵</div>
+<div class="score"><span id="s1">2</span> - <span id="s2">1</span></div>
+<div id="buteur" style="font-size:14px">⚽ Mbappé 23', Vinicius 45' | Lewandowski 56'</div>
+</div>
+
+<div class="comment">
+<b>🎙️ COMMENTAIRE EN DIRECT</b>
+<p id="com1">67' - Belle attaque du Real !</p>
+<p id="com2">65' - Corner pour Barcelone...</p>
+<p id="com3">60' - Le stade est en feu à Ouaga !</p>
+</div>
+
+<div class="card">
+<b>🎲 PARIE SUR CE MATCH</b><br><br>
+<div class="cotes">
+<button onclick="choisir('Real Madrid',2.10,this)">1 - Real<br>2.10</button>
+<button onclick="choisir('Nul',3.00,this)">X - Nul<br>3.00</button>
+<button onclick="choisir('Barcelone',2.80,this)">2 - Barça<br>2.80</button>
+</div>
+<p style="margin-top:10px">Ton choix: <b id="choix">-</b></p>
+Mise: <input id="mise" type="number" value="100"> Gain: <b id="gain" style="color:#00ff88">0</b>
+<button class="main" onclick="parier()">⚡ PLACER LE PARI</button>
+<div id="res" style="text-align:center;margin-top:8px"></div>
+</div>
+
+<div class="card">
+<b>📊 STATS RÉALISTES</b><br>
+Possession: Real 55% - 45% Barça<br>
+Tirs: Real 12 - 8 Barça<br>
+Corners: 5 - 3
+</div>
+
+<script>
+let solde=1000,choix='',cote=0,s1=2,s2=1,min=67;
+let comms=["BUT !!! Le stade explose ! 🔥","Ohhh quelle frappe ! Le gardien sort !","Faute ! Carton jaune 🟨","Contre-attaque rapide !","Le public chante 24K ! 🎶","Corner dangereux...","Quel dribble de Vinicius !"];
+function choisir(c,ct,btn){document.querySelectorAll('.cotes button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');choix=c;cote=ct;document.getElementById('choix').textContent=c+' @ '+ct;let mise=parseInt(document.getElementById('mise').value)||0;document.getElementById('gain').textContent=Math.floor(mise*ct)}
+function parier(){
+ if(!choix){alert('Choisis une équipe !');return}
+ let mise=parseInt(document.getElementById('mise').value);
+ if(mise>solde||mise<=0){alert('Mise impossible !');return}
+ solde-=mise;
+ let r=Math.random();let gagnant=r<0.45?'Real Madrid':r<0.65?'Nul':'Barcelone';
+ if(gagnant==choix){let gain=Math.floor(mise*cote);solde+=gain;document.getElementById('res').textContent='🎉 GAGNÉ +'+gain+' 🪙';}
+ else{document.getElementById('res').textContent='😢 PERDU -'+mise+' 🪙';}
+ if(solde<=0){solde=1000}
+ document.getElementById('solde').textContent=solde;
+}
+// Le match continue tout seul - plus réaliste
+setInterval(()=>{
+ min++;document.getElementById('minute').textContent=min+"'";
+ let c=comms[Math.floor(Math.random()*comms.length)];
+ document.getElementById('com1').textContent=min+"' - "+c;
+ if(Math.random()<0.15){
+  if(Math.random()<0.5){s1++;document.getElementById('s1').textContent=s1;document.getElementById('com1').textContent=min+"' - ⚽⚽⚽ BUT DU REAL !!! "+s1+"-"+s2;}
+  else{s2++;document.getElementById('s2').textContent=s2;document.getElementById('com1').textContent=min+"' - ⚽⚽⚽ BUT DU BARÇA !!! "+s1+"-"+s2;}
+ }
+ if(min>=90){document.getElementById('minute').textContent="FIN";}
+},4000);
+</script>
+</body>
+</html>
