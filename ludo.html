@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎲 LUDO 24K 🎲</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;margin:0;padding:10px}
+h1{color:#FFD700}
+#board{width:340px;height:340px;margin:10px auto;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:white;border:4px solid #FFD700}
+.cell{border:1px solid #ddd;font-size:10px;display:flex;align-items:center;justify-content:center;color:black}
+.red{background:#ff5252}.yellow{background:#ffeb3b}.green{background:#4caf50}.blue{background:#2196f3}.white{background:white}.path{background:#eee}
+.token{width:18px;height:18px;border-radius:50%;border:2px solid black;font-weight:bold;font-size:11px;display:flex;align-items:center;justify-content:center}
+#dice{font-size:50px;margin:10px}
+button{padding:12px 20px;font-size:18px;border:none;border-radius:10px;background:#FFD700;font-weight:bold;margin:5px}
+#msg{font-size:18px;margin:10px;color:#FFD700}
+</style>
+</head>
+<body>
+<h1>🎲 LUDO 24K 🎲</h1>
+<div id="msg">Tour de ROUGE - Lance le dé !</div>
+<div id="dice">🎲</div>
+<button onclick="lancer()">🎲 LANCER LE DÉ</button>
+<button onclick="location.reload()">🔄 RECOMMENCER</button>
+<div id="board"></div>
+<p>ROUGE 🔴 vs JAUNE 🟡 - Premier à arriver = GAGNANT 24K !</p>
+<script>
+let board=document.getElementById('board');
+let cells=[];
+for(let i=0;i<225;i++){let d=document.createElement('div');d.className='cell white';board.appendChild(d);cells.push(d);}
+// bases
+function base(x,y,color){for(let r=y;r<y+6;r++)for(let c=x;c<x+6;c++){cells[r*15+c].className='cell '+color}}
+base(0,0,'red'); base(9,0,'yellow'); base(0,9,'blue'); base(9,9,'green');
+// chemin simplifié : ligne du milieu
+let path=[];
+for(let i=0;i<15;i++) path.push(7*15+i);
+for(let i=0;i<15;i++) path.push(i*15+7);
+for(let i=0;i<15;i++) path.push(7*15+i);
+path.forEach(p=>{if(cells[p].className.includes('white')) cells[p].className='cell path'});
+
+let pos={R:0,Y:0};
+let tour='R';
+let enJeu=false;
+let dices=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function lancer(){
+ let n=Math.floor(Math.random()*6)+1;
+ document.getElementById('dice').textContent=dices[n-1];
+ pos[tour]+=n;
+ if(pos[tour]>=52){document.getElementById('msg').textContent=(tour=='R'?'🔴 ROUGE':'🟡 JAUNE')+' A GAGNÉ ! 🏆🔥 24K !';return;}
+ afficher();
+ document.getElementById('msg').textContent=(tour=='R'?'🔴 ROUGE':'🟡 JAUNE')+' a fait '+n+' - Total: '+pos[tour]+'/52';
+ tour=(tour=='R'?'Y':'R');
+ setTimeout(()=>{document.getElementById('msg').textContent='Tour de '+(tour=='R'?'ROUGE 🔴':'JAUNE 🟡')+' - Lance le dé !'},1500);
+}
+function afficher(){
+ // efface
+ cells.forEach(c=>{if(c.querySelector('.token')) c.innerHTML=''});
+ let pR=path[pos.R%path.length];
+ let pY=path[pos.Y%path.length];
+ let tR=document.createElement('div');tR.className='token';tR.style.background='red';tR.textContent='R';cells[pR].appendChild(tR);
+ let tY=document.createElement('div');tY.className='token';tY.style.background='yellow';tY.textContent='J';cells[pY].appendChild(tY);
+}
+afficher();
+</script>
+</body>
+</html>
