@@ -1,0 +1,24 @@
+<h1 style="text-align:center">🔥 24K 🔥</h1>
+<p style="text-align:center">Calculatrice 24K</p>
+<div style="text-align:center">
+<input id="a" type="number" placeholder="Nombre 1">
+<input id="b" type="number" placeholder="Nombre 2">
+<br><br>
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('x')">x</button>
+<button onclick="calc('/')">/</button>
+<h2 id="r">Resultat ici</h2>
+</div>
+<script>
+function calc(op){
+var x = Number(document.getElementById('a').value);
+var y = Number(document.getElementById('b').value);
+var res = 0;
+if(op=='+') res = x+y;
+if(op=='-') res = x-y;
+if(op=='x') res = x*y;
+if(op=='/') res = x/y;
+document.getElementById('r').innerText = 'Resultat : ' + res;
+}
+</script>
