@@ -3,30 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boutique Awa - Tampouy</title>
+<title>Boutique Awa - 80 Articles - Ouaga</title>
 <style>
-body{margin:0;background:#ff5da2;color:white;font-family:Arial;text-align:center;padding:15px}
-.logo{width:100px;height:100px;border-radius:50%;background:white;font-size:55px;display:flex;align-items:center;justify-content:center;margin:10px auto}
-h1{margin:5px}
-.btn{display:block;background:white;color:#ff5da2;padding:15px;border-radius:30px;margin:12px 0;text-decoration:none;font-weight:bold}
+body{margin:0;background:#ff5da2;color:white;font-family:Arial;text-align:center;padding:12px}
+.logo{width:90px;height:90px;border-radius:50%;background:white;font-size:50px;display:flex;align-items:center;justify-content:center;margin:10px auto}
+h1{margin:5px;font-size:24px}
+.btn{display:block;background:white;color:#ff5da2;padding:14px;border-radius:30px;margin:12px 0;text-decoration:none;font-weight:bold}
 .btn-green{background:#25D366;color:white}
-.produits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:white;color:black;border-radius:15px;padding:8px;padding-bottom:12px}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:12px;display:block}
-.nom{font-weight:bold;margin:6px 0 2px}
-.prix{color:#ff2d55;font-weight:900;font-size:19px}
-.ancien{text-decoration:line-through;color:grey;font-size:13px}
-.cmd{background:#25D366;color:white;border:none;padding:8px;border-radius:20px;width:90%;font-weight:bold;margin-top:6px}
+.produits{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.card{background:white;color:black;border-radius:15px;padding:7px;padding-bottom:10px}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:12px;display:block}
+.nom{font-weight:bold;margin:5px 0 2px;font-size:13px;min-height:32px}
+.prix{color:#ff2d55;font-weight:900;font-size:17px}
+.ancien{text-decoration:line-through;color:grey;font-size:12px}
+.cmd{background:#25D366;color:white;border:none;padding:8px;border-radius:20px;width:95%;font-weight:bold;margin-top:5px}
 </style>
 </head>
 <body>
 <div class="logo">👗</div>
 <h1>BOUTIQUE AWA 👑</h1>
-<p>📍 Tampouy, Ouaga<br>🚚 Livraison 1000F partout à Ouaga</p>
-<a class="btn btn-green" href="https://wa.me/22670123456?text=Salut%20Awa%2C%20je%20veux%20commander">📱 COMMANDER SUR WHATSAPP</a>
-<h2>🔥 NOUVEAUTÉS - PHOTOS RÉELLES</h2>
-<div class="produits">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80">
-<div class="nom">Robe Chic Rose</div>
-<span class="ancien">18.000F</span> <span
+<p>📍 Tampouy, Ouaga - 80 Articles<br>🚚 Livraison 1000F partout à Ouaga<br>📱 <b>06 34 43 94</b></p>
+<a class="btn btn-green" href="https://wa.me/22606344394?text=Salut%20Awa%2C%20je%20veux%20commander">📱 COMMANDER SUR WHATSAPP</a>
+<h2>🔥 80 ARTICLES - CLIQUE POUR COMMANDER</h2>
+<div class="produits" id="liste"></div>
+<p style="background:white;color:#ff5da2;padding:12px;border-radius:15px;margin-top:15px"><b>🎁 PROMO : Dis "24K" = -20%</b></p>
+
+<script>
+let tel="22606344394";
+let articles=[
+["Robe Chic Rose","https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80",18000,12500],
+["Sac à Main Cuir","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80",12000,8500],
+["Pagne Wax Coloré","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",9000,6000],
+["Chaussure Femme Blanche","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",15000,10000],
+["Robe Blanche Élégante","https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80",20000,14000],
+["Ensemble T-shirt + Pantalon","https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=500&q=80",16000,11000],
+["Montre Femme Dorée","https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80",15000,9500],
+["Lunettes Soleil","https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=500&q=80",8000,5000],
+["Chaussure Nike Rouge","https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",25000,18000],
+["AirPods Pro","https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=500&q=80",20000,12500],
+["Écouteurs Bluetooth","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80",10000,7500],
+["Maillot Real Madrid","https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=500&q=80",12000,8000],
+["Robe Rouge Soirée","https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=80",22000,15000],
+["Sac à Dos Noir","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",14000,9500],
+["Basket Blanche","https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80",20000,14500],
+["Jupe Plissée","https://images.unsplash.com/photo-1583496661160-fb5886a13d44?auto=format&fit=crop&w=500&q=80",11000,7500],
+["Chemise Homme Blanche","https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80",9000,6000],
+["Pantalon Jean Femme","https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80",13000,9000],
+["Veste en Jean","https://images.unsplash.com/photo-1551537482-f2075a1d2c45?auto=format&fit=crop&w=500&q=80",18000,12500],
+["T-shirt Noir Simple","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",6000,4000],
+["Robe Africaine Wax","https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=80",25000,17000],
+["Chaussure Talon Noir","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",16000,11000],
+["Montre Homme Noire","https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80",18000,12000],
+["Casquette Noire","https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80",6000,3500],
+["Sac Bandoulière","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80",13000,9000],
+["Robe Jaune Été","https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80",17000,11500],
+["Sandales Femme","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",9000,6000],
+["Jean Homme Bleu","https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80",14000,9500],
+["Pull Over Gris","https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=500&q=80",12000,8000],
+["Robe Longue Verte","https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80",19000,13000],
+["Chaussure Sport Bleu","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80",22000,15500],
+["Sac de Voyage","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",20000,13500],
+["Montre Connectée","https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=500&q=80",30000,20000],
+["T-shirt Blanc","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",5000,3500],
+["Robe Noire Chic","https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80",21000,14500],
+["Pantalon Cargo","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",13000,9000],
+["Chaussure Cuir Marron","https://images.unsplash.com/photo-1614252235316-8c857d38b5d4?auto=format&fit=crop&w=500&q=80",24000,16500],
+["Lunettes Noires","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80",7000,4500],
+["Écouteurs Sans Fil Noir","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80",11000,8000],
+["Robe Fleurie","https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80",16000,11000],
+["Sac Rose","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80",11000,7500],
+["Jean Femme Noir","https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80",12000,8500],
+["Chemise Carreaux","https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80",10000,7000],
+["Basket Noire","https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80",19000,13500],
+["Robe Bleue","https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80",18000,12500],
+["Montre Argentée","https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80",16000,10500],
+["Casquette Rouge","https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80",6000,4000],
+["Sac à Main Blanc","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80",12500,8500],
+["T-shirt Rouge","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",6000,4000],
+["Pantalon Noir","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",11000,7500],
+["Chaussure Jordan","https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",28000,19500],
+["Robe Mariage Blanche","https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80",35000,25000],
+["Veste Noire","https://images.unsplash.com/photo-1551537482-f2075a1d2c45?auto=format&fit=crop&w=500&q=80",20000,14000],
+["Jean Déchiré","https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80",15000,10000],
+["Pull Rouge","https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=500&q=80",13000,9000],
+["Robe Orange","https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80",17000,11500],
+["Sac Noir Chic","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80",14000,9500],
+["Chaussure Bleue","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80",21000,14500],
+["Montre Or","https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80",20000,13500],
+["T-shirt Vert","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",5500,3500],
+["Robe Violette","https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=80",19000,13000],
+["Pagne Jaune","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",8500,5500],
+["Jean Blanc","https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80",12500,8500],
+["Chemise Bleue","https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80",9500,6500],
+["Basket Grise","https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80",18500,13000],
+["Robe Rose Clair","https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80",16500,11500],
+["Sac Marron","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80",13500,9000],
+["Montre Blanche","https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80",14500,9500],
+["Casquette Blanche","https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80",5500,3500],
+["T-shirt Jaune","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",5500,3500],
+["Pantalon Beige","https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",11500,8000],
+["Chaussure Marron","https://images.unsplash.com/photo-1614252235316-8c857d38b5d4?auto=format&fit=crop&w=500&q=80",23000,16000],
+["Robe Dorée Fête","https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80",26000,18000],
+["Sac Voyage Rose","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",19000,13000],
+["Jean Gris","https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80",13500,9000],
+["Pull Noir","https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=500&q=80",12500,8500],
+["Robe Cérémonie","https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80",30000,21000],
+["Chaussure Dorée","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",17000,11500],
+["Montre Sport","https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=500&q=80",27000,18500],
+["T-shirt Bleu","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",6000,4000]
+];
+let html="";
+articles.forEach((a,i)=>{
+ html+=`<div class="card"><img src="${a[1]}"><div class="nom">${i+1}. ${a[0]}</div><span class="ancien">${a[2].toLocaleString()}F</span> <span class="prix">${a[3].toLocaleString()}F</span><br><button class="cmd" onclick="window.open('https://wa.me/'+tel+'?text='+encodeURIComponent('Salut Awa, je veux : ${a[0]} à ${a[3]}F'))">COMMANDER</button></div>`;
+});
+document.getElementById('liste').innerHTML=html;
+</script>
+</body>
+</html>
