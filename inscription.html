@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - 24Pay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f4f8;padding:16px}
+.top{background:#0a7cff;color:white;padding:20px;border-radius:16px;text-align:center}
+.top h1{font-size:26px}.top h1 span{color:#ffcc00}
+.box{background:white;margin-top:16px;padding:20px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;background:#ffcc00;border:none;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}
+a{display:block;text-align:center;margin-top:14px;color:#0a7cff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="top"><h1>24<span>Pay</span> 💳</h1><p>Crée ton compte gratuitement</p></div>
+<div class="box">
+<input id="nom" placeholder="Nom complet - ex: Fayçal Sawadogo">
+<input id="tel" placeholder="Numéro WhatsApp - ex: 06344394" type="tel">
+<input id="mdp" placeholder="Crée un mot de passe" type="password">
+<button onclick="inscrire()">Créer mon compte 24Pay</button>
+<a href="index.html">← Retour à l'accueil</a>
+</div>
+<script>
+function inscrire(){
+var n=document.getElementById('nom').value;
+var t=document.getElementById('tel').value;
+var m=document.getElementById('mdp').value;
+if(!n||!t||!m){alert('Remplis tout stp');return;}
+var msg='Bonjour 24Pay, je veux créer un compte. Nom: '+n+' Tel: '+t+' Mot de passe: '+m;
+window.location.href='https://wa.me/22606344394?text='+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
