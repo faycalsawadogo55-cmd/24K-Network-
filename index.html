@@ -1,80 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="24K Network - Mine, invite, earn.">
-  <title>24K Network</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24Pay - Paiement Facile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f4f8}
+.top{background:#0a7cff;color:white;padding:20px 16px 60px;border-radius:0 0 25px 25px}
+.top h1{font-size:26px}
+.top h1 span{color:#ffcc00}
+.top p{opacity:.9;font-size:13px;margin-top:4px}
+.card{background:white;margin:-40px 16px 16px;padding:20px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.card small{color:#666}
+.card h2{font-size:32px;margin:8px 0}
+.card span{background:#e8f5e9;color:#1a8a3a;padding:4px 10px;border-radius:20px;font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
+.act{background:white;border-radius:14px;padding:14px 5px;text-align:center;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.act b{font-size:22px;display:block}
+.menu{margin:16px;background:white;border-radius:16px;padding:10px}
+.item{display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #eee}
+.btn{display:block;margin:16px;background:#ffcc00;color:#000;text-align:center;padding:15px;border-radius:12px;font-weight:bold;text-decoration:none}
+.btn2{display:block;margin:0 16px;background:#0a7cff;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="coin">24K</span><span>24K <b>NETWORK</b></span></div>
-    <button id="logoutBtn" class="ghost hidden">Déconnexion</button>
-  </header>
-  <main>
-    <section id="authView" class="auth-wrap">
-      <div class="hero">
-        <div class="hero-coin">24K</div>
-        <p class="eyebrow">MINE · INVITE · EARN</p>
-        <h1>La communauté<br><span>24K Network</span></h1>
-        <p class="muted">Inscription gratuite · Récompenses communautaires</p>
-      </div>
-      <div class="panel">
-        <div class="tabs">
-          <button id="showLogin" class="tab active">Connexion</button>
-          <button id="showRegister" class="tab">Inscription</button>
-        </div>
-        <form id="loginForm">
-          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
-          <button class="primary" type="submit">Se connecter</button>
-        </form>
-        <form id="registerForm" class="hidden">
-          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-          <label>Téléphone (indicatif international)<input name="phone" type="tel" placeholder="+226 70 00 00 00"></label>
-          <label>Mot de passe (10 caractères minimum)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
-          <label>Code de parrainage<input name="ref" id="refInput" placeholder="Facultatif"></label>
-          <button class="primary" type="submit">Créer mon compte gratuit</button>
-        </form>
-        <p id="authMessage" class="message" role="status"></p>
-      </div>
-    </section>
-
-    <section id="appView" class="dashboard hidden">
-      <div class="welcome"><div><p class="eyebrow">TON ESPACE PERSONNEL</p><h1>Bienvenue sur 24K</h1><p id="userEmail" class="muted"></p></div><div class="avatar">24K</div></div>
-      <div class="balance-card">
-        <p class="eyebrow">SOLDE INTERNE</p>
-        <div class="balance"><span id="balance">0</span> <small>24K</small></div>
-        <p class="muted small">Ces points sont un solde interne de l'application, pas encore des tokens transférables.</p>
-      </div>
-      <div class="mine-card panel">
-        <div class="mine-icon">✦</div>
-        <h2>Minage quotidien</h2>
-        <p class="muted">Récompense : <b>1 24K</b> toutes les 24 heures</p>
-        <button id="mineBtn" class="primary mine-button">MINER MAINTENANT</button>
-        <p id="mineStatus" class="message" role="status">Prêt à miner ?</p>
-      </div>
-      <div class="stats">
-        <div class="stat panel"><span class="muted">Filleuls</span><strong id="referrals">0</strong></div>
-        <div class="stat panel"><span class="muted">Offre distribuée</span><strong id="issued">0</strong></div>
-      </div>
-      <div class="panel referral">
-        <p class="eyebrow">TON LIEN D'INVITATION</p>
-        <h2>Fais grandir la communauté</h2>
-        <p class="muted small">Tu reçois un bonus de 0,10 24K lorsque l'un de tes filleuls réalise un minage valide.</p>
-        <div class="copy-row"><input id="referralUrl" readonly><button id="copyBtn" class="secondary">Copier</button></div>
-        <p id="copyStatus" class="message"></p>
-      </div>
-      <div class="panel">
-        <div class="section-head"><h2>Historique</h2><button id="refreshBtn" class="ghost">Actualiser</button></div>
-        <div id="history" class="history muted">Aucune opération pour le moment.</div>
-      </div>
-      <p class="disclaimer">24K Network est en phase de test. Les soldes affichés sont des unités internes sans valeur monétaire garantie. Aucun échange, retrait ou transfert blockchain n'est activé.</p>
-    </section>
-  </main>
-  <footer>© 24K Network · Version MVP</footer>
-  <script src="/app.js"></script>
+<div class="top"><h1>24<span>Pay</span> 💳</h1><p>Envoyer, Recevoir, Payer - 24h/24</p></div>
+<div class="card"><small>Solde disponible</small><h2>125.500 FCFA</h2><span>● Compte vérifié</span></div>
+<div class="actions"><div class="act"><b>📤</b>Envoyer</div><div class="act"><b>📥</b>Demander</div><div class="act"><b>💰</b>Dépôt</div><div class="act"><b>🏧</b>Retrait</div></div>
+<div class="menu">
+<div class="item"><span>💡 Payer ONEA</span><span>›</span></div>
+<div class="item"><span>⚡ Payer SONABEL</span><span>›</span></div>
+<div class="item"><span>📺 Payer Canal+</span><span>›</span></div>
+<div class="item"><span>📱 Acheter Crédit Orange / Moov</span><span>›</span></div>
+</div>
+<a class="btn" href="inscription.html">Créer un compte 24Pay</a>
+<a class="btn2" href="connexion.html">Se connecter à 24Pay</a>
+<p style="text-align:center;color:#888;font-size:12px;margin:16px">24Pay - Ouagadougou, Burkina Faso</p>
 </body>
 </html>
